@@ -77,4 +77,4 @@ Allow: /
 User-agent: *
 Disallow: /
 
-Sitemap: https://riyonaryono.net/sitemap.xml
+Sitemap: https://riyon.cc/sitemap.xml

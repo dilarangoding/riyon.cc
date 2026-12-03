@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: dilarangoding/riyonaryono.net
+  repo: dilarangoding/riyon.cc
   branch: main
-  base_url: https://riyonaryono.net
+  base_url: https://riyon.cc
   auth_endpoint: /api/auth
 
 media_folder: "static/images/content"

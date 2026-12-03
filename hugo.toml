@@ -1,4 +1,4 @@
-baseURL = 'https://riyonaryono.net/'
+baseURL = 'https://riyon.cc/'
 locale = 'en-us'
 title = 'Riyon Aryono'
 
@@ -16,7 +16,7 @@ enableRobotsTXT = true
 [params]
   author = 'Riyon Aryono'
   description = 'Software Engineer.'
-  authorEmail = 'riyon@riyonaryono.net'
+  authorEmail = 'riyon@riyon.cc'
   buildDate = '2025-12-13'
 
 [markup.goldmark.renderer]

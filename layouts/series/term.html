@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+{{ partial "head.html" . }}
+
+<body>
+  <main id="content">
+    <header class="page-header">
+      <address><a rel="author" href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a></address>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    {{ .Content }}
+    {{ partial "dated-list.html" (dict "pages" .RegularPages.ByDate.Reverse "showSeries" false) }}
+  </main>
+
+  {{ partial "footer.html" (dict "showBadges" false "showSource" false "context" .) }}
+</body>
+</html>

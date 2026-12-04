@@ -13,18 +13,7 @@
 		<div class="page-content">
 			{{ .Content }}
 
-			<ul>
-				{{ range .Pages }}
-				<li>
-					<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-					{{ if .Date }}
-					<time datetime="{{ .Date.Format " 2006-01-02" }}">
-						({{ .Date.Format "02-01-2006" }})
-					</time>
-					{{ end }}
-				</li>
-				{{ end }}
-			</ul>
+			{{ partial "dated-list.html" (dict "pages" .Pages.ByDate.Reverse) }}
 		</div>
 
 	</main>

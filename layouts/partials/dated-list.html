@@ -1,0 +1,22 @@
+<ul{{ if not .titleFirst }} class="blog-list{{ if .showSeries }} blog-list-with-series{{ end }}" {{ end }}>
+  {{ range .pages }}
+  <li>
+    {{ if $.titleFirst }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ if not .Date.IsZero }} <time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{
+    end }}
+    {{ else }}
+    <div class="blog-list-row">
+      {{ if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ end }}
+      <a class="blog-list-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{ if $.showSeries }}{{ partial "series-links.html" . }}{{ end }}
+    </div>
+    {{ end }}
+  </li>
+  {{ end }}
+  {{ with .allURL }}
+  <li><a href="{{ . }}">{{ $.allLabel }}</a></li>
+  {{ end }}
+  </ul>

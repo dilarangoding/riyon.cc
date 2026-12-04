@@ -13,6 +13,11 @@ enableRobotsTXT = true
   home = ['HTML']
   section = ['HTML']
 
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+  series = 'series'
+
 [params]
   author = 'Riyon Aryono'
   description = 'Software Engineer.'

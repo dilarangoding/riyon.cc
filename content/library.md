@@ -1,6 +1,8 @@
 ---
-title: "My Personal Library"
+title: "Library"
 ---
+
+A collection of books I've finished reading.
 
 - *Laut Bercerita* by Leila S. Chudori
 - *The Alchemist* by Paulo Coelho

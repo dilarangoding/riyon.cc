@@ -1,7 +1,7 @@
 ---
 title: "Orang-orang Asing"
 date: 2025-07-04T10:00:00+07:00
-draft: true
+draft: false
 ---
 Hidup gue rasanya baru mulai di umur 16, waktu gue magang di Bandung. Kota pertama yang benar-benar baru buat gue.
 

@@ -1,0 +1,53 @@
+{{- $seen := dict -}}
+{{- $years := dict -}}
+{{- range os.ReadDir "content/blog" -}}
+  {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") (ne .Name "_index.md") -}}
+    {{- $raw := os.ReadFile (printf "content/blog/%s" .Name) -}}
+    {{- $raw = replace $raw "\r\n" "\n" -}}
+    {{- $fm := dict -}}
+    {{- if strings.HasPrefix $raw "---\n" -}}
+      {{- $parts := split (strings.TrimPrefix "---\n" $raw) "\n---" -}}
+      {{- if ge (len $parts) 1 -}}
+        {{- $fm = transform.Unmarshal (index $parts 0) -}}
+      {{- end -}}
+    {{- else if strings.HasPrefix $raw "+++\n" -}}
+      {{- $parts := split (strings.TrimPrefix "+++\n" $raw) "\n+++" -}}
+      {{- if ge (len $parts) 1 -}}
+        {{- $fm = transform.Unmarshal (index $parts 0) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and $fm (not $fm.draft) $fm.date -}}
+      {{- $t := time.AsTime $fm.date -}}
+      {{- $year := $t.Format "2006" -}}
+      {{- $month := $t.Format "01" -}}
+      {{- $key := $t.Format "2006-01" -}}
+      {{- $label := $t.Format "January 2006" -}}
+      {{- if not (index $years $year) -}}
+        {{- $years = merge $years (dict $year true) -}}
+        {{- $.AddPage (dict
+          "kind" "section"
+          "path" $year
+          "title" $year
+          "layout" "yearly-archive"
+          "params" (dict "archiveYear" $year "excludeFromSearch" true)
+        ) -}}
+      {{- end -}}
+      {{- if not (index $seen $key) -}}
+        {{- $seen = merge $seen (dict $key true) -}}
+        {{- $.AddPage (dict
+          "kind" "section"
+          "path" (printf "%s/%s" $year $month)
+          "title" $label
+          "layout" "monthly-archive"
+          "params" (dict
+            "archiveYear" $year
+            "archiveMonth" $month
+            "archiveDate" $key
+            "archiveLabel" $label
+            "excludeFromSearch" true
+          )
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

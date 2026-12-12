@@ -1,0 +1,101 @@
+.widget_search input[name="s"] {
+	width: 60%;
+}
+
+#site-generator a {
+	background-image: none;
+	padding-left: 0;
+}
+
+#branding img {
+	height: auto;
+	max-width: 100%;
+}
+
+#content img {
+	height: auto;
+	max-width: 100%;
+}
+
+#comments.giscus-comments {
+	margin-top: 24px;
+}
+
+@media screen and (max-width: 980px) {
+	#wrapper {
+		box-sizing: border-box;
+		margin-top: 0;
+		padding: 0 20px;
+		width: 100%;
+	}
+
+	#access,
+	#access .menu-header,
+	div.menu,
+	#colophon,
+	#branding,
+	#main {
+		width: 100%;
+	}
+
+	#access .menu-header,
+	div.menu {
+		margin-left: 0;
+		padding: 0 12px;
+		box-sizing: border-box;
+	}
+
+	#site-title {
+		width: calc(100% - 240px);
+	}
+
+	#site-info {
+		width: calc(100% - 240px);
+	}
+}
+
+@media screen and (max-width: 720px) {
+	#site-title,
+	#site-description {
+		float: none;
+		width: auto;
+	}
+
+	#site-title {
+		margin-bottom: 6px;
+	}
+
+	#site-description {
+		margin: 0 0 14px 0;
+	}
+
+	#container {
+		float: none;
+		margin: 0;
+		width: 100%;
+	}
+
+	#content {
+		margin: 0 0 36px 0;
+	}
+
+	#primary {
+		clear: both;
+		float: none;
+		width: 100%;
+	}
+
+	#main .widget-area ul {
+		padding: 0;
+	}
+
+	#site-info,
+	#site-generator {
+		float: none;
+		width: auto;
+	}
+
+	#site-generator {
+		margin-top: 8px;
+	}
+}

@@ -1,34 +1,61 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
-{{ partial "head.html" . }}
+{{ define "main" }}
+		<div id="container">
+			<div id="content" role="main">
+			{{- $postID := cond (ne .File nil) .File.UniqueID (.RelPermalink | urlize) -}}
+			{{- if eq .Section "" -}}
+				<div id="post-{{ $postID }}" class="post type-page status-publish hentry">
+					<h1 class="entry-title">{{ .Title }}</h1>
 
-<body>
+					<div class="entry-content">
+						{{ .Content }}
 
-	<main id="content">
+					</div>
+				</div>
 
-		<header class="page-header">
-			<div class="entry-header-meta">
-				<address>
-					<a rel="author" class="url fn n" href="/">
-						{{ .Site.Params.author | default .Site.Title }}
-					</a>
-				</address>
+				{{ if .Params.comments }}
+				<div id="comments" class="giscus-comments">
+					{{ partial "giscus.html" . }}
+				</div>
+				{{ end }}
+			{{- else -}}
+				<div id="nav-above" class="navigation">
+					{{ with .PrevInSection }}
+					<div class="nav-previous"><a href="{{ .RelPermalink }}" rel="prev"><span class="meta-nav">&larr;</span> {{ .Title }}</a></div>
+					{{ end }}
+					{{ with .NextInSection }}
+					<div class="nav-next"><a href="{{ .RelPermalink }}" rel="next">{{ .Title }} <span class="meta-nav">&rarr;</span></a></div>
+					{{ end }}
+				</div>
+
+				<div id="post-{{ $postID }}" class="post type-post status-publish format-standard hentry">
+					<h1 class="entry-title">{{ .Title }}</h1>
+
+					{{ if not .Date.IsZero }}
+					<div class="entry-meta">
+						{{ partial "posted-on.html" . }}
+					</div>
+					{{ end }}
+
+					<div class="entry-content">
+						{{ .Content }}
+					</div>
+
+					<div class="entry-utility">
+						Bookmark the <a href="{{ .RelPermalink }}" title="Permalink to {{ .Title }}" rel="bookmark">permalink</a>.
+					</div>
+				</div>
+
+				<div id="nav-below" class="navigation">
+					{{ with .PrevInSection }}
+					<div class="nav-previous"><a href="{{ .RelPermalink }}" rel="prev"><span class="meta-nav">&larr;</span> {{ .Title }}</a></div>
+					{{ end }}
+					{{ with .NextInSection }}
+					<div class="nav-next"><a href="{{ .RelPermalink }}" rel="next">{{ .Title }} <span class="meta-nav">&rarr;</span></a></div>
+					{{ end }}
+				</div>
+			{{- end -}}
 			</div>
-			<h1>{{ .Title }}</h1>
-		</header>
-
-		<div class="page-content">
-			{{ .Content }}
-
-			{{ if eq .Title "Guestbook" }}
-			{{ partial "giscus.html" . }}
-			{{ end }}
 		</div>
 
-	</main>
-
-	{{ partial "footer.html" (dict "showBadges" false "showSource" false "context" .) }}
-
-</body>
-
-</html>
+{{ partial "sidebar.html" . }}
+{{ end }}

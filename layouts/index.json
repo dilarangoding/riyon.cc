@@ -1,0 +1,14 @@
+{{- $pages := where .Site.RegularPages "Params.excludeFromSearch" "ne" true -}}
+[
+{{- range $i, $p := $pages -}}
+	{{- if $i }},{{ end -}}
+	{
+		"title": {{ $p.Title | jsonify }},
+		"permalink": {{ $p.RelPermalink | jsonify }},
+		"date": {{ cond $p.Date.IsZero "" ($p.Date.Format "January 2, 2006") | jsonify }},
+		"section": {{ $p.Section | jsonify }},
+		"summary": {{ ($p.Summary | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 220) | jsonify }},
+		"content": {{ ($p.Plain | replaceRE "\\s+" " " | strings.TrimSpace) | jsonify }}
+	}
+{{- end -}}
+]

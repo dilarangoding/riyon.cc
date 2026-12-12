@@ -1,7 +1,0 @@
-{{ with .GetTerms "series" }}
-<span class="series-links">
-  {{ range . }}
-  <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-  {{ end }}
-</span>
-{{ end }}

@@ -1,8 +1,9 @@
 ---
-title: "People & Blogs"
+title: "Links"
+aliases: ["/people-and-blogs/"]
 ---
 
-**People I Follow**
+## People I Follow
 
 People who inspire me and whose work I respect:
 
@@ -13,7 +14,7 @@ People who inspire me and whose work I respect:
 - [Sandhika Galih](https://www.youtube.com/@sandhikagalihWPU) - Creator of WPU
 - [Raditya Dika](https://radityadika.com) - Author and Comedian
 
-**Blogs I Read**
+## Blogs I Read
 
 - [Maxime Vaillancourt](https://maximevaillancourt.com)
 - [Grisselda Nihardja](https://grisseldanihardja.com)

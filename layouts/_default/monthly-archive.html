@@ -1,0 +1,27 @@
+{{ define "main" }}
+		<div id="container">
+			<div id="content" role="main">
+				<h1 class="page-title">Monthly Archives: <span>{{ .Params.archiveLabel | default .Title }}</span></h1>
+
+				{{- $archiveDate := .Params.archiveDate -}}
+				{{- $blogPosts := where .Site.RegularPages "Type" "blog" -}}
+				{{- $monthPosts := slice -}}
+				{{- range $blogPosts.ByDate.Reverse -}}
+					{{- if eq (.Date.Format "2006-01") $archiveDate -}}
+						{{- $monthPosts = $monthPosts | append . -}}
+					{{- end -}}
+				{{- end -}}
+
+				{{- $paginator := .Paginate $monthPosts -}}
+				{{ partial "pagination.html" (dict "paginator" $paginator "id" "nav-above") }}
+
+				{{ range $paginator.Pages }}
+					{{ partial "entry.html" (dict "page" . "isArchive" true) }}
+				{{ end }}
+
+				{{ partial "pagination.html" (dict "paginator" $paginator "id" "nav-below") }}
+			</div>
+		</div>
+
+{{ partial "sidebar.html" . }}
+{{ end }}

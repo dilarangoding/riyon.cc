@@ -1,0 +1,58 @@
+		<div id="primary" class="widget-area" role="complementary">
+			<ul class="xoxo">
+
+				<li id="search" class="widget-container widget_search">
+					{{ partial "searchform.html" (dict "id" "sidebar-search") }}
+				</li>
+
+				{{- $recentPosts := where .Site.RegularPages "Type" "blog" -}}
+				{{ if $recentPosts }}
+				<li id="recent-posts" class="widget-container widget_recent_entries">
+					<h3 class="widget-title">Recent Posts</h3>
+					<ul>
+						{{ range first 5 $recentPosts.ByDate.Reverse }}
+						<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+						{{ end }}
+					</ul>
+				</li>
+				{{ end }}
+
+				{{- if $recentPosts -}}
+				<li id="archives" class="widget-container widget_archive">
+					<h3 class="widget-title">Archives</h3>
+					<ul>
+						{{ range $recentPosts.ByDate.Reverse.GroupByDate "January 2006" }}
+						{{- $monthPath := (index .Pages 0).Date.Format "2006/01" -}}
+						<li><a href="{{ printf "/%s/" $monthPath | relURL }}">{{ .Key }}</a></li>
+						{{ end }}
+					</ul>
+				</li>
+				{{- end -}}
+
+				<li id="links" class="widget-container widget_links">
+					<h3 class="widget-title">Pages</h3>
+					<ul>
+						<li><a href="{{ "/about/" | relURL }}">About</a></li>
+						<li><a href="{{ "/projects/" | relURL }}">Projects</a></li>
+						<li><a href="{{ "/library/" | relURL }}">Library</a></li>
+						<li><a href="{{ "/music/" | relURL }}">Music</a></li>
+						<li><a href="{{ "/links/" | relURL }}">Links</a></li>
+						<li><a href="{{ "/about/" | relURL }}#guestbook">Guestbook</a></li>
+					</ul>
+				</li>
+
+				<li id="meta" class="widget-container widget_meta">
+					<h3 class="widget-title">Meta</h3>
+					<ul>
+						{{ with site.GetPage "/blog" }}
+							{{ with .OutputFormats.Get "RSS" }}
+						<li><a href="{{ .Permalink }}">Entries <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+							{{ end }}
+						{{ end }}
+						<li><a href="https://github.com/dilarangoding">GitHub</a></li>
+						<li><a href="https://linkedin.com/in/riyonaryono">LinkedIn</a></li>
+					</ul>
+				</li>
+
+			</ul>
+		</div>

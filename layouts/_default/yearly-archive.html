@@ -1,0 +1,27 @@
+{{ define "main" }}
+		<div id="container">
+			<div id="content" role="main">
+				<h1 class="page-title">Yearly Archives: <span>{{ .Title }}</span></h1>
+
+				{{- $archiveYear := .Params.archiveYear -}}
+				{{- $blogPosts := where .Site.RegularPages "Type" "blog" -}}
+				{{- $yearPosts := slice -}}
+				{{- range $blogPosts.ByDate.Reverse -}}
+					{{- if eq (.Date.Format "2006") $archiveYear -}}
+						{{- $yearPosts = $yearPosts | append . -}}
+					{{- end -}}
+				{{- end -}}
+
+				{{- $paginator := .Paginate $yearPosts -}}
+				{{ partial "pagination.html" (dict "paginator" $paginator "id" "nav-above") }}
+
+				{{ range $paginator.Pages }}
+					{{ partial "entry.html" (dict "page" . "isArchive" true) }}
+				{{ end }}
+
+				{{ partial "pagination.html" (dict "paginator" $paginator "id" "nav-below") }}
+			</div>
+		</div>
+
+{{ partial "sidebar.html" . }}
+{{ end }}

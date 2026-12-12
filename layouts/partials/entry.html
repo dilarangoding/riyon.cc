@@ -1,0 +1,36 @@
+{{- $page := .page -}}
+{{- $isArchive := .isArchive | default false -}}
+{{- $postID := $page.RelPermalink | hash.FNV32a -}}
+{{- $hasMore := or (strings.Contains $page.RawContent "<!--more-->") (strings.Contains $page.RawContent "<!-- more -->") -}}
+<div id="post-{{ $postID }}" class="post type-post status-publish format-standard hentry">
+	<h2 class="entry-title"><a href="{{ $page.RelPermalink }}" rel="bookmark">{{ $page.Title }}</a></h2>
+
+	{{ if not $page.Date.IsZero }}
+	<div class="entry-meta">
+		{{ partial "posted-on.html" $page }}
+	</div>
+	{{ end }}
+
+	{{ if $isArchive }}
+	<div class="entry-summary">
+			{{- $plain := $page.Plain | replaceRE "\\s+" " " | strings.TrimSpace -}}
+			{{- $words := split $plain " " -}}
+			{{- if $hasMore -}}
+		<p>{{ $page.Summary | plainify }} <a href="{{ $page.RelPermalink }}" class="more-link">Continue reading <span class="meta-nav">&rarr;</span></a></p>
+			{{- else if gt (len $words) 40 -}}
+		<p>{{ delimit (first 40 $words) " " }} &hellip; <a href="{{ $page.RelPermalink }}" class="more-link">Continue reading <span class="meta-nav">&rarr;</span></a></p>
+			{{- else -}}
+		<p>{{ $plain }}</p>
+			{{- end -}}
+	</div>
+	{{ else }}
+	<div class="entry-content">
+		{{ if $hasMore }}
+			{{ $page.Summary }}
+			<p><a href="{{ $page.RelPermalink }}" class="more-link">Continue reading <span class="meta-nav">&rarr;</span></a></p>
+		{{ else }}
+			{{ $page.Content }}
+		{{ end }}
+	</div>
+	{{ end }}
+</div>

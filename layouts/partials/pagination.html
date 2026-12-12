@@ -1,0 +1,11 @@
+{{- $p := .paginator -}}
+{{- if gt $p.TotalPages 1 -}}
+<div id="{{ .id }}" class="navigation">
+	{{ if $p.HasNext }}
+	<div class="nav-previous"><a href="{{ $p.Next.URL }}"><span class="meta-nav">&larr;</span> Older posts</a></div>
+	{{ end }}
+	{{ if $p.HasPrev }}
+	<div class="nav-next"><a href="{{ $p.Prev.URL }}">Newer posts <span class="meta-nav">&rarr;</span></a></div>
+	{{ end }}
+</div>
+{{- end -}}

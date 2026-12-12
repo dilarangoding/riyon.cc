@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+{{ partial "head.html" . }}
+
+<body class="{{ partial "body-class.html" . }}">
+<div id="wrapper" class="hfeed">
+	<a href="#content" class="screen-reader-text skip-link">Skip to content</a>
+	{{ partial "header.html" . }}
+
+	<div id="main">
+		{{ block "main" . }}{{ end }}
+	</div>
+
+	{{ partial "footer.html" . }}
+</div>
+</body>
+</html>

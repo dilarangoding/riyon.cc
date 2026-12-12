@@ -1,0 +1,97 @@
+{{ define "main" }}
+		<div id="container">
+			<div id="content" role="main">
+				<div id="search-results-header">
+					<h1 class="page-title" id="search-heading">Search</h1>
+				</div>
+				<div id="search-results">
+					<div class="entry-content">
+						{{ partial "searchform.html" (dict "id" "content-search") }}
+					</div>
+				</div>
+			</div>
+		</div>
+
+{{ partial "sidebar.html" . }}
+
+<script>
+(function () {
+	var params = new URLSearchParams(window.location.search);
+	var query = (params.get('s') || '').trim();
+	var heading = document.getElementById('search-heading');
+	var container = document.getElementById('search-results');
+	var form = document.getElementById('content-search');
+	document.querySelectorAll('input[name="s"]').forEach(function (input) {
+		input.value = query;
+	});
+	if (!query) return;
+
+	heading.innerHTML = 'Search Results for: <span></span>';
+	heading.querySelector('span').textContent = query;
+
+	fetch('{{ "index.json" | relURL }}')
+		.then(function (r) {
+			if (!r.ok) throw new Error('Search index unavailable');
+			return r.json();
+		})
+		.then(function (items) {
+			var q = query.toLowerCase();
+			var matches = items.filter(function (item) {
+				return (item.title && item.title.toLowerCase().indexOf(q) !== -1) ||
+					(item.content && item.content.toLowerCase().indexOf(q) !== -1);
+			});
+
+			if (!matches.length) {
+				container.innerHTML =
+					'<div id="post-0" class="post no-results not-found">' +
+					'<h2 class="entry-title">Nothing Found</h2>' +
+					'<div class="entry-content">' +
+					'<p>Sorry, but nothing matched your search criteria. Please try again with some different keywords.</p>' +
+					'</div></div>';
+
+				if (form) {
+					container.querySelector('.entry-content').appendChild(form);
+				}
+				return;
+			}
+
+			container.innerHTML = '';
+			matches.forEach(function (item) {
+				var el = document.createElement('div');
+				el.className = 'post type-post status-publish format-standard hentry';
+
+				var h2 = document.createElement('h2');
+				h2.className = 'entry-title';
+				var a = document.createElement('a');
+				a.href = item.permalink;
+				a.rel = 'bookmark';
+				a.textContent = item.title;
+				h2.appendChild(a);
+				el.appendChild(h2);
+
+				if (item.date) {
+					var meta = document.createElement('div');
+					meta.className = 'entry-meta';
+					meta.textContent = 'Posted on ' + item.date + ' by {{ .Site.Params.author | default .Site.Title }}';
+					el.appendChild(meta);
+				}
+
+				if (item.summary) {
+					var sum = document.createElement('div');
+					sum.className = 'entry-summary';
+					var p = document.createElement('p');
+					p.textContent = item.summary;
+					sum.appendChild(p);
+					el.appendChild(sum);
+				}
+
+				container.appendChild(el);
+			});
+		})
+		.catch(function () {
+			container.textContent = 'Search is unavailable. Please try again.';
+			if (form) container.appendChild(form);
+		});
+})();
+</script>
+{{ end }}

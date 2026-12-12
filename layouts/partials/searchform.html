@@ -1,0 +1,8 @@
+{{- $id := .id -}}
+<form role="search" method="get" id="{{ $id }}" class="searchform" action="{{ "/search/" | relURL }}">
+	<div>
+		<label class="screen-reader-text" for="{{ $id }}-input">Search for:</label>
+		<input type="text" value="" name="s" id="{{ $id }}-input" />
+		<input type="submit" id="{{ $id }}-submit" value="Search" />
+	</div>
+</form>

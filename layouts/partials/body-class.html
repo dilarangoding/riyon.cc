@@ -1,0 +1,15 @@
+{{- $classes := slice -}}
+{{- if .IsHome -}}
+	{{- $classes = $classes | append "home" "blog" -}}
+{{- else if .IsPage -}}
+	{{- if eq .Section "" -}}
+		{{- $classes = $classes | append "page" -}}
+	{{- else -}}
+		{{- $classes = $classes | append "single" (printf "single-%s" (.Type | urlize)) -}}
+	{{- end -}}
+{{- else if eq .Kind "section" -}}
+	{{- $classes = $classes | append "archive" -}}
+{{- else if eq .Kind "404" -}}
+	{{- $classes = $classes | append "error404" -}}
+{{- end -}}
+{{- delimit $classes " " -}}

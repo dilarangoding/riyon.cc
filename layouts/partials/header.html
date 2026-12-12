@@ -1,0 +1,58 @@
+	<div id="header">
+		<div id="masthead">
+			<div id="branding" role="banner">
+				{{- $siteName := .Site.Title -}}
+				{{- $tagline := .Site.Params.tagline -}}
+				{{ if $siteName }}
+					{{ if .IsHome }}
+				<h1 id="site-title">
+					<span>
+						<a href="{{ "/" | relURL }}" rel="home" aria-current="page">{{ $siteName }}</a>
+					</span>
+				</h1>
+					{{ else }}
+				<div id="site-title">
+					<span>
+						<a href="{{ "/" | relURL }}" rel="home">{{ $siteName }}</a>
+					</span>
+				</div>
+					{{ end }}
+				{{ end }}
+				{{ if $tagline }}
+				<div id="site-description">{{ $tagline }}</div>
+				{{ end }}
+				{{- $headerImg := .Params.header_image | default .Site.Params.headerImage | default "images/headers/path.jpg" -}}
+				<img src="{{ $headerImg | relURL }}" width="940" height="198" alt="{{ $siteName }}" />
+			</div>
+
+			<div id="access" role="navigation">
+				<div class="menu-header">
+					<ul id="menu-primary" class="menu">
+						{{- $currentPage := . -}}
+						{{ range .Site.Menus.main }}
+						{{- $isCurrent := $currentPage.IsMenuCurrent "main" . -}}
+						{{- $hasCurrent := $currentPage.HasMenuCurrent "main" . -}}
+						{{- $liClasses := slice "menu-item" -}}
+						{{- if $isCurrent -}}{{- $liClasses = $liClasses | append "current-menu-item" "current_page_item" -}}{{- end -}}
+						{{- if $hasCurrent -}}{{- $liClasses = $liClasses | append "current-menu-parent" "current-menu-ancestor" "current_page_ancestor" -}}{{- end -}}
+						<li class="{{ delimit $liClasses " " }}">
+							<a href="{{ .URL | relURL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+							{{ if .HasChildren }}
+							<ul class="sub-menu">
+								{{ range .Children }}
+								{{- $childCurrent := $currentPage.IsMenuCurrent "main" . -}}
+								{{- $childClasses := slice "menu-item" -}}
+								{{- if $childCurrent -}}{{- $childClasses = $childClasses | append "current-menu-item" "current_page_item" -}}{{- end -}}
+								<li class="{{ delimit $childClasses " " }}">
+									<a href="{{ .URL | relURL }}"{{ if $childCurrent }} aria-current="page"{{ end }}>{{ .Name }}</a>
+								</li>
+								{{ end }}
+							</ul>
+							{{ end }}
+						</li>
+						{{ end }}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>

@@ -1,0 +1,5 @@
+{{- $author := .Params.author | default .Site.Params.author | default .Site.Title -}}
+<span class="meta-prep meta-prep-author">Posted on</span>
+<a href="{{ .RelPermalink }}" title="{{ .Date.Format "15:04" }}" rel="bookmark"><span class="entry-date">{{ .Date.Format "January 2, 2006" }}</span></a>
+<span class="meta-sep">by</span>
+<span class="author vcard"><a class="url fn n" href="{{ "/about/" | relURL }}" title="View all posts by {{ $author }}">{{ $author }}</a></span>

@@ -1,10 +1,17 @@
-<hr />
+	<div id="footer" role="contentinfo">
+		<div id="colophon">
 
-{{ if .showBadges }}
-{{ partial "badges.html" }}
-{{ end }}
+			<div id="site-info">
+				<a href="{{ "/" | relURL }}" rel="home">
+					{{ .Site.Title }}
+				</a>
+			</div>
 
-<footer>
-  I seek refuge in God, from Satan the rejected. <br>
-  Written by {{ .context.Site.Params.author }}, {{ now.Format "02-01-2006 15:04" }}.
-</footer>
+			<div id="site-generator">
+				<a href="https://gohugo.io/" class="imprint" title="Static Site Generator">
+					Proudly powered by Hugo.
+				</a>
+			</div>
+
+		</div>
+	</div>

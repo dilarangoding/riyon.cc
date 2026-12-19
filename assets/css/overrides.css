@@ -1,3 +1,17 @@
+#content h1,
+#content h2,
+#content h3,
+#content h4,
+#content h5,
+#content h6 {
+	font-family: "Helvetica Neue", Arial, Helvetica, "Nimbus Sans L", sans-serif;
+}
+
+#content .page-title {
+	font-size: 21px;
+	line-height: 1.3em;
+}
+
 .widget_search input[name="s"] {
 	width: 60%;
 }
